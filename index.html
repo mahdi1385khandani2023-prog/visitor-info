@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش مشخصات بازدید</title>
+<style>
+body {
+  font-family: Tahoma, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+main {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 16px;
+  max-width: 420px;
+  margin: auto;
+}
+button {
+  background: #16a34a;
+  color: white;
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+<main>
+<h2>مشخصات بازدید</h2>
+<p>با انتخاب دکمه زیر، نوع دستگاه، مرورگر و اطلاعات تقریبی منطقه شما برای مدیر سایت ارسال می‌شود.</p>
+<label>
+<input type="checkbox" id="consent">
+با ثبت این اطلاعات موافقم.
+</label>
+<br><br>
+<button onclick="sendInfo()">ثبت اطلاعات</button>
+<p id="result"></p>
+</main>
+
+<script>
+function sendInfo() {
+  if (!document.getElementById('consent').checked) {
+    document.getElementById('result').innerText =
+      'لطفاً ابتدا رضایت خود را اعلام کنید.';
+    return;
+  }
+
+  const info = {
+    device: navigator.userAgent,
+    language: navigator.language,
+    platform: navigator.platform,
+    time: new Date().toLocaleString()
+  };
+
+  document.getElementById('result').innerText =
+    'اطلاعات فنی دستگاه آماده ثبت است. برای ارسال، سرور امن لازم است.';
+}
+</script>
+</body>
+</html>
